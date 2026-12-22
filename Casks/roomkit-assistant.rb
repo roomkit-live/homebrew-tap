@@ -1,0 +1,44 @@
+# Source of truth for the Homebrew cask. The Build workflow copies this file
+# into roomkit-live/homebrew-tap on each `v*` tag, with `version` and `sha256`
+# rewritten to match the released DMG. Edit it here, never in the tap.
+
+cask "roomkit-assistant" do
+  version "0.10.0"
+  sha256 "b6af138c64fccb2a14b879f5ff89515d818676d3bc58d062080a1aa723e9e077"
+
+  url "https://github.com/roomkit-live/roomkit-assistant/releases/download/v#{version}/roomkit-assistant-macOS.dmg"
+  name "roomkit assistant"
+  desc "Desktop voice assistant built on the roomkit framework"
+  homepage "https://github.com/roomkit-live/roomkit-assistant"
+
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
+  # Match the arm64 DMG and its LSMinimumSystemVersion.
+  depends_on arch: :arm64
+  depends_on macos: :tahoe
+
+  app "roomkit assistant.app"
+
+  # Global hotkeys keep a listener alive, so an upgrade over a running copy
+  # leaves a stale process holding the shortcut.
+  uninstall quit: "com.roomkit.assistant"
+
+  # Models, skills and conversation history follow the macOS convention. The
+  # app was RoomKit UI until 0.5.0: its first start moves that name's folder
+  # and copies its settings, leaving the old settings file and logs behind
+  # (and any folder it could not move), so they go too.
+  zap trash: [
+    "~/Library/Application Support/roomkit assistant",
+    "~/Library/Logs/roomkit assistant",
+    "~/Library/Preferences/com.roomkit.roomkit assistant.plist",
+    "~/Library/Saved Application State/com.roomkit.assistant.savedState",
+    "~/.local/share/roomkit-ui",
+    "~/Library/Application Support/RoomKit UI",
+    "~/Library/Logs/RoomKit UI",
+    "~/Library/Preferences/com.roomkit.RoomKit UI.plist",
+    "~/Library/Saved Application State/com.roomkit.ui.savedState",
+  ]
+end
