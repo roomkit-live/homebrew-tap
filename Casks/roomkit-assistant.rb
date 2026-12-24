@@ -3,8 +3,8 @@
 # rewritten to match the released DMG. Edit it here, never in the tap.
 
 cask "roomkit-assistant" do
-  version "0.11.0"
-  sha256 "77f55d92b093679d45b5dbd763cb2deaec09e0c09871b7b18675e0382b5a1d6f"
+  version "0.11.1"
+  sha256 "cc960ae4646bf3bb4ad63b522d8f74ade8aa53061a1f584e4e64b5ce585f4781"
 
   url "https://github.com/roomkit-live/roomkit-assistant/releases/download/v#{version}/roomkit-assistant-macOS.dmg"
   name "roomkit assistant"
